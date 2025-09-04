@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.orig
+
+# Virtual env
+.venv/
+env/
+
+# Tools/IDE
+.vscode/
+.idea/
+.DS_Store
+
+# App artifacts
+books.db
+.env
