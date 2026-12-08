@@ -1,29 +1,19 @@
 from __future__ import annotations
-
-# ---------- stdlib ----------
 from datetime import datetime
 from pathlib import Path
 import os
 import threading
 import webbrowser
 from typing import List, Optional
-
-# ---------- FastAPI ----------
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-
-# ---------- Pydantic ----------
 from pydantic import BaseModel, Field, ConfigDict, field_validator
-
-# ---------- SQLAlchemy ----------
 from sqlalchemy import Column, Integer, String, DateTime, create_engine, func
 from sqlalchemy.orm import declarative_base, sessionmaker, Session
 
-# ---------------------------------
-# Paths & DB setup
-# ---------------------------------
+### DB setup ###
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = BASE_DIR / "public"
 DB_PATH = BASE_DIR / "books.db"
@@ -32,7 +22,6 @@ DATABASE_URL = f"sqlite:///{DB_PATH}"
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 Base = declarative_base()
-
 
 class Book(Base):
     __tablename__ = "books"
@@ -50,12 +39,8 @@ class Book(Base):
         onupdate=func.current_timestamp(),
     )
 
-
 Base.metadata.create_all(bind=engine)
 
-# ---------------------------------
-# Schemas (Pydantic v2)
-# ---------------------------------
 class BookCreate(BaseModel):
     title: str = Field(..., max_length=255)
     author: str = Field(..., max_length=255)
